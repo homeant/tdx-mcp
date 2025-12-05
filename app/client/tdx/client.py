@@ -136,3 +136,8 @@ class TdxClient(metaclass=Singleton):
         except Exception as e:
             logger.error(f"获取技术指标失败: {e}")
             return {}
+
+    def get_stock_k_data(self, category, stock_code):
+        market = self._get_market_code(stock_code)
+        return self._provide.hq_api.get_security_bars(category, market, stock_code, 1, 800)
+

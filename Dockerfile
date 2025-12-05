@@ -1,7 +1,8 @@
-FROM docker.gh-proxy.com/docker.io/python:3.13.3 AS base
+FROM docker.gh-proxy.com/docker.io/python:3.12.12 AS base
 
 RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
 
+ADD pip.conf /root/.pip/
 ENV UV_VERSION=0.6.14
 
 # 安装编译工具、uv 和浏览器相关依赖
@@ -10,9 +11,6 @@ RUN apt-get update && \
     gcc \
     g++ \
     make \
-    chromium \
-    chromium-driver \
-    xvfb \
     iputils-ping \
     && rm -rf /var/lib/apt/lists/* \
     && pip install --no-cache-dir uv==${UV_VERSION}
@@ -40,5 +38,6 @@ COPY app /app/app
 # 启动命令
 COPY bin/server.sh /app/server.sh
 RUN chmod +x /app/server.sh
+
 
 ENTRYPOINT ["/bin/bash", "/app/server.sh"]
