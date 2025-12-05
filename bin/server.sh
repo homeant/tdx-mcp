@@ -2,4 +2,4 @@
 
 set -e
 
-exec python --file app/server.py
+exec python ./app/server.py
