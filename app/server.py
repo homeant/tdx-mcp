@@ -11,16 +11,13 @@ from starlette.responses import Response, JSONResponse
 from app.router import init_tool
 from app.settings import settings
 
-logger = logging.getLogger('tdx')
+logger = logging.getLogger(__name__)
 
 app = FastMCP(
     "tdx MCP",
-    debug=True,
+    instructions="TDX MCP",
     host=settings.HOST,
     port=settings.PORT,
-    stateless_http=True,
-    log_level="DEBUG",
-    mount_path="/"
 )
 
 init_tool(app)
