@@ -29,7 +29,7 @@ async def health_check(request: Request) -> Response:
 
 def main():
     """启动 MCP 服务。"""
-    app.run(transport=settings.TRANSPORT)
+    app.run(transport=settings.TRANSPORT, host=settings.HOST, port=settings.PORT)
     logger.info("start server")
 
 
