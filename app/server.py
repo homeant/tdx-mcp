@@ -4,7 +4,7 @@
 """
 import logging
 
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 from starlette.requests import Request
 from starlette.responses import Response, JSONResponse
 
@@ -15,9 +15,7 @@ logger = logging.getLogger(__name__)
 
 app = FastMCP(
     "tdx MCP",
-    instructions="TDX MCP",
-    host=settings.HOST,
-    port=settings.PORT,
+    instructions="TDX MCP"
 )
 
 init_tool(app)
